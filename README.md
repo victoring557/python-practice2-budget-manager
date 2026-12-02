@@ -165,4 +165,4 @@ Limitation of the data: it's only 25 invented transactions over three months, an
 
 ## Commit identifier
 
-The version I want reviewed is commit **f6dd94c**. A commit can't contain its own hash, so the commit after this one only changes the id in this section. You can check with `git diff f6dd94c HEAD`.
+The version I want reviewed is commit **b9ef591**. A commit can't contain its own hash, so the commit after this one only changes the id in this section. You can check with `git diff b9ef591 HEAD`.
