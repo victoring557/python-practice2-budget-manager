@@ -146,7 +146,7 @@ If you read `category_ranking.csv` back with pandas, use `keep_default_na=False`
 python -m pytest
 ```
 
-36 tests, all passing on my machine. They cover a normal summary, filters, a few edge cases, invalid data, missing/empty files, and reading an exported report back from disk.
+16 tests, all passing on my machine. They cover a normal summary, a filter, a few edge cases, invalid data, missing/empty files, and reading an exported report back from disk.
 
 ## Interpretation
 

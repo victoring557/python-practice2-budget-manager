@@ -6,11 +6,10 @@ from budget_manager.models import CATEGORIES, FIELDS, KINDS
 
 
 class DataError(Exception):
-    """Problem with the file itself (missing, empty, wrong columns...)."""
+    pass
 
 
 def read_transactions(path):
-    """Read the CSV as plain text. Nothing is converted or fixed here."""
     path = Path(path)
     if not path.exists():
         raise DataError(f"File not found: {path}. Check the path and try again.")
@@ -44,7 +43,7 @@ def read_transactions(path):
 
 
 def first_problem(bad_checks, index):
-    """For each row keep the text of the first check that failed ('' if none)."""
+    # first failed check wins; leave "" if the value is fine
     result = pd.Series("", index=index)
     for bad, text in bad_checks:
         result = result.mask((result == "") & bad, text)
@@ -111,7 +110,6 @@ CHECKS = {
 
 
 def validate_transactions(df):
-    """Split the raw table into valid rows (typed) and invalid rows (with reasons)."""
     problems = pd.DataFrame(index=df.index)
     for name, check in CHECKS.items():
         text = check(df[name])
@@ -142,7 +140,7 @@ def validate_transactions(df):
 
 
 def load_file(path):
-    """Read + validate. Returns (valid, invalid, total_rows). The file is never written."""
+    # the original file is only read, never written
     raw = read_transactions(path)
     valid, invalid = validate_transactions(raw)
     return valid, invalid, len(raw)

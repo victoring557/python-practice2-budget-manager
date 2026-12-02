@@ -19,7 +19,6 @@ def percent_of(part, whole):
 
 
 def sum_by_kind(df, index):
-    """Income and expense totals for each group in `index` (a list of column names)."""
     table = df.pivot_table(index=index, columns="kind", values="amount",
                            aggfunc="sum", fill_value=0.0)
     # a group may have only income or only expenses, so make sure both columns exist
@@ -31,7 +30,6 @@ def sum_by_kind(df, index):
 
 
 def overview(df):
-    """One row per currency: how many transactions, income, expenses, balance."""
     columns = ["currency", "transactions", "income", "expenses", "balance"]
     if df.empty:
         return pd.DataFrame(columns=columns)
@@ -41,7 +39,6 @@ def overview(df):
 
 
 def monthly_summary(df):
-    """Income, expenses and balance for every currency and year-month."""
     columns = ["currency", "month", "income", "expenses", "balance"]
     if df.empty:
         return pd.DataFrame(columns=columns)
@@ -50,7 +47,6 @@ def monthly_summary(df):
 
 
 def category_ranking(df):
-    """Expenses per category, highest first, with the share of the currency's total expenses."""
     columns = ["currency", "rank", "category", "total_expenses",
                "currency_total_expenses", "share_of_expenses_pct"]
     if df.empty:
@@ -88,7 +84,6 @@ def category_ranking(df):
 
 
 def filter_transactions(df, month=None, category=None):
-    """Keep rows of one year-month (YYYY-MM) and/or one category."""
     if month is not None:
         month_ok = re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month)
         if not month_ok:

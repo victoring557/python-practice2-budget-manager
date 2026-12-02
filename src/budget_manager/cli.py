@@ -41,7 +41,7 @@ def build_parser():
 
 
 def two_decimals(df):
-    """Copy of the table where every number has 2 decimals (N/A stays as text)."""
+    # keep N/A as text; only format the actual numbers
     text = df.copy()
     for col in text.columns:
         if text[col].dtype == object or pd.api.types.is_float_dtype(text[col]):
@@ -63,7 +63,6 @@ def show_invalid(invalid, total):
 
 
 def load_and_report(path):
-    """Load the file and print a short data quality summary. Returns the valid rows."""
     valid, invalid, total = load_file(path)
     print(f"File: {path}")
     print(f"Rows read: {total}, valid: {len(valid)}, invalid: {len(invalid)}")

@@ -10,7 +10,6 @@ HEADER = "id,date,kind,category,amount,currency\n"
 
 @pytest.fixture
 def write_csv(tmp_path):
-    """Write rows (a list of text lines) to a temporary CSV and return its path."""
     def _write(lines, name="transactions.csv"):
         path = tmp_path / name
         path.write_text(HEADER + "\n".join(lines) + "\n", encoding="utf-8")
@@ -20,7 +19,7 @@ def write_csv(tmp_path):
 
 @pytest.fixture
 def small_valid(write_csv):
-    """A tiny file where I can add everything up by hand."""
+    # small enough that I can add the totals by hand
     path = write_csv([
         "T001,2026-09-30,income,salary,1000.00,EUR",
         "T002,2026-09-30,expense,food,200.50,EUR",

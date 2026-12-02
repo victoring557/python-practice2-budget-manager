@@ -8,7 +8,6 @@ from budget_manager.models import FIELDS
 
 
 def json_to_csv(json_path, csv_path):
-    """Turn the Practice 1 data file (JSON list) into a CSV the new code can read."""
     json_path = Path(json_path)
     csv_path = Path(csv_path)
     if not json_path.exists():
